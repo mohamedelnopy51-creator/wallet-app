@@ -8,6 +8,7 @@ import android.widget.TextView;
 import org.json.JSONObject;
 
 import java.io.InputStream;
+import java.util.Locale;
 import java.nio.charset.StandardCharsets;
 
 // الشاشة الوحيدة في التطبيق: بتقرا الرصيد من ملف balance.json وتوريه.
@@ -43,7 +44,7 @@ public class MainActivity extends Activity {
             double balance = json.getDouble("balance");
             String currency = json.getString("currency");
 
-            balanceText.setText(String.format("%.2f %s", balance, currency));
+            balanceText.setText(String.format(Locale.US, "%.2f %s", balance, currency));
 
             refreshes = refreshes + 1;
             statusText.setText("تحديث رقم " + refreshes);
