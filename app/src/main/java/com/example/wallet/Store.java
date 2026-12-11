@@ -206,6 +206,11 @@ public class Store {
 
     // ==== الرمز السري: بيتخزن مشفّر (SHA-256 مع salt) مش زي ما هو ====
 
+    // مسح كل حاجة (لو المستخدم نسي الرمز السري)
+    public void wipe() {
+        prefs.edit().clear().apply();
+    }
+
     public boolean hasPin() {
         return prefs.contains(K_HASH) && prefs.contains(K_SALT);
     }

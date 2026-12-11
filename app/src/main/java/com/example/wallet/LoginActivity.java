@@ -47,6 +47,13 @@ public class LoginActivity extends Activity {
 
         mode = store.hasPin() ? MODE_ENTER : MODE_SETUP;
         applyMode();
+
+        findViewById(R.id.resetButton).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                askToWipe();
+            }
+        });
     }
 
     private void applyMode() {
@@ -58,6 +65,10 @@ public class LoginActivity extends Activity {
             loginTitle.setText(R.string.login_title);
         }
         loginError.setText("");
+        View reset = findViewById(R.id.resetButton);
+        if (reset != null) {
+            reset.setVisibility(mode == MODE_ENTER ? View.VISIBLE : View.GONE);
+        }
     }
 
     private int dp(int value) {
@@ -180,6 +191,26 @@ public class LoginActivity extends Activity {
             refreshDots();
             busy = false;
         }
+    }
+
+    private void askToWipe() {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.forgot_title)
+                .setMessage(R.string.forgot_message)
+                .setPositiveButton(R.string.forgot_yes, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        store.wipe();
+                        typed.setLength(0);
+                        firstPin = "";
+                        mode = MODE_SETUP;
+                        store.seedIfNeeded(getString(R.string.account_main), getString(R.string.account_savings));
+                        applyMode();
+                        refreshDots();
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     private void goHome() {

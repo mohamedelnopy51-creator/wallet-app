@@ -11,6 +11,10 @@
     <string name="pin_mismatch">الرمزين مش زي بعض، جرب من الأول</string>
     <string name="pin_wrong">الرمز غلط، جرب تاني</string>
     <string name="key_delete">حذف</string>
+    <string name="forgot_pin">نسيت الرمز؟ امسح البيانات وابدأ من جديد</string>
+    <string name="forgot_title">مسح البيانات</string>
+    <string name="forgot_message">هيتمسح الرمز السري وكل الأرصدة والحركات، والتطبيق هيرجع زي أول مرة. متأكد؟</string>
+    <string name="forgot_yes">امسح</string>
     <string name="demo_note">نسخة تجريبية للتعلم، البيانات محفوظة على الموبايل بس</string>
 
     <string name="total_balance">إجمالي الرصيد</string>
