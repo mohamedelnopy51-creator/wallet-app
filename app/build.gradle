@@ -10,8 +10,8 @@ android {
         applicationId "com.example.wallet"
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "2.0"
     }
 
     buildTypes {
@@ -24,4 +24,9 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+// عشان النصوص العربي في الكود تتقرا صح وقت البناء
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
 }

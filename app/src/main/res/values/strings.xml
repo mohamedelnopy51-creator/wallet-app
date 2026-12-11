@@ -1,5 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">محفظتي</string>
-    <string name="refresh">تحديث</string>
+    <string name="currency">ج.م</string>
+    <string name="money">%1$s %2$s</string>
+    <string name="zero_money">0.00 ج.م</string>
+
+    <string name="login_title">أدخل الرمز السري</string>
+    <string name="login_setup_title">اختار رمز سري من 4 أرقام</string>
+    <string name="login_confirm_title">أكد الرمز السري تاني</string>
+    <string name="pin_mismatch">الرمزين مش زي بعض، جرب من الأول</string>
+    <string name="pin_wrong">الرمز غلط، جرب تاني</string>
+    <string name="key_delete">حذف</string>
+    <string name="demo_note">نسخة تجريبية للتعلم، البيانات محفوظة على الموبايل بس</string>
+
+    <string name="total_balance">إجمالي الرصيد</string>
+    <string name="action_transfer">تحويل</string>
+    <string name="action_deposit">إيداع</string>
+    <string name="action_history">السجل</string>
+    <string name="action_lock">قفل</string>
+    <string name="recent">آخر الحركات</string>
+    <string name="view_all">عرض الكل</string>
+    <string name="no_tx">مفيش حركات لحد دلوقتي. اضغط تحويل أو إيداع عشان تبدأ.</string>
+
+    <string name="account_main">المحفظة الرئيسية</string>
+    <string name="account_savings">محفظة التوفير</string>
+
+    <string name="transfer_title">تحويل بين الحسابات</string>
+    <string name="from_account">من حساب</string>
+    <string name="to_account_label">إلى حساب: %1$s</string>
+    <string name="amount">المبلغ</string>
+    <string name="amount_hint">0.00</string>
+    <string name="available_in">المتاح في %1$s: %2$s</string>
+    <string name="note">ملاحظة (اختياري)</string>
+    <string name="confirm_transfer">تأكيد التحويل</string>
+    <string name="err_amount">اكتب مبلغ أكبر من صفر</string>
+    <string name="err_balance">الرصيد مش كافي في الحساب ده</string>
+    <string name="success_transfer">تم التحويل</string>
+
+    <string name="deposit_title">إيداع كاش</string>
+    <string name="deposit_confirm">إيداع</string>
+    <string name="account">الحساب</string>
+    <string name="success_deposit">تم الإيداع</string>
+
+    <string name="history_title">سجل المعاملات</string>
+    <string name="tx_count">عدد الحركات: %1$d</string>
+    <string name="tx_transfer">تحويل بين الحسابات</string>
+    <string name="tx_deposit">إيداع كاش</string>
+    <string name="tx_badge_transfer">↔</string>
+    <string name="tx_badge_deposit">+</string>
+    <string name="from_to">من %1$s إلى %2$s</string>
+    <string name="into">في %1$s</string>
+
+    <string name="back">رجوع</string>
+    <string name="cancel">إلغاء</string>
 </resources>

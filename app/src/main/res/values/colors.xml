@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="teal">#0F766E</color>
+    <color name="teal_dark">#0B4F49</color>
+    <color name="teal_deep">#07332F</color>
+    <color name="teal_soft">#E6F4F1</color>
+    <color name="amber">#F59E0B</color>
+    <color name="bg">#F1F5F9</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text">#0F172A</color>
+    <color name="muted">#64748B</color>
+    <color name="line">#E2E8F0</color>
+    <color name="green">#15803D</color>
+    <color name="green_soft">#DCFCE7</color>
+    <color name="red">#B91C1C</color>
+    <color name="red_soft">#FEE2E2</color>
+    <color name="white">#FFFFFF</color>
+    <color name="mint">#B7E4DF</color>
+    <color name="mint_dim">#7FB8B2</color>
+    <color name="sand">#FFD7A8</color>
+</resources>
