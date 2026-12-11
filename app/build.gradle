@@ -4,6 +4,16 @@ plugins {
 
 android {
     namespace 'com.example.wallet'
+
+    // مفتاح توقيع ثابت (موجود في المستودع) عشان النسخ الجديدة تتنصب فوق القديمة
+    signingConfigs {
+        demo {
+            storeFile file("../keystore/wallet-demo.jks")
+            storePassword "walletdemo2026"
+            keyAlias "wallet"
+            keyPassword "walletdemo2026"
+        }
+    }
     compileSdk 34
 
     defaultConfig {
@@ -15,8 +25,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig signingConfigs.demo
+        }
         release {
             minifyEnabled false
+            signingConfig signingConfigs.demo
         }
     }
 
