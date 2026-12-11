@@ -44,5 +44,5 @@ jobs:
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk wallet.apk
           gh release create "${GITHUB_REF_NAME}" wallet.apk \
-            --title "Wallet ${GITHUB_REF_NAME}" \
-            --notes "أول نسخة تجريبية من تطبيق المحفظة."
+            --title "محفظتي ${GITHUB_REF_NAME}" \
+            --notes "تطبيق المحفظة: شاشة واحدة بتعرض الرصيد، وزرار تحديث بيقرا الملف تاني. نزّل wallet.apk من تحت وثبّته على الموبايل."
