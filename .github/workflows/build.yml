@@ -1,0 +1,45 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: نزّل الكود
+        uses: actions/checkout@v4
+
+      - name: جهّز جافا 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: جهّز Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+
+      - name: ابني الـ APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: احفظ الـ APK كـ artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallet-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: لو فيه تاج، اعمل Release فيه الـ APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk wallet.apk
+          gh release create "${GITHUB_REF_NAME}" wallet.apk \
+            --title "Wallet ${GITHUB_REF_NAME}" \
+            --notes "أول نسخة تجريبية من تطبيق المحفظة."
